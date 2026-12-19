@@ -199,7 +199,14 @@
       <label class="field"><span>Rubro</span><input name="rubro"></label>
     </div>
     <label class="field"><span>Correo electrónico</span><input name="email" type="email" required></label>
-    <label class="field"><span>Teléfono</span><input name="telefono" type="tel"></label>
+    <label class="field">
+      <span>Teléfono</span>
+      <div class="phone-input-group">
+        <span class="phone-prefix-addon" aria-hidden="true">+54 9 11</span>
+        <input name="telefono" type="tel" inputmode="numeric" placeholder="Ej. 4567-8901">
+      </div>
+      <span class="field-subhint">Sin 0 ni 15 (se guarda con prefijo 54911).</span>
+    </label>
     <label class="field"><span>Calle</span><input name="calle"></label>
     <label class="field"><span>Altura</span><input name="altura" type="number" min="0"></label>
     <p id="edit-error" class="form-error" hidden></p>

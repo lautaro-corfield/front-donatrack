@@ -10,7 +10,10 @@ import missionsSource from '../views/templates/donante-misiones.hbs?raw';
 import alertsSource from '../views/templates/donante-avisos.hbs?raw';
 import '../views/styles/index.css';
 
+const URL_REGEX = /(https?:\/\/\S+\/api\/comprobantes\/[a-zA-Z0-9-]+)/;
+
 const session = readSession();
+
 if (!session || session.user.role !== 'DONANTE') {
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
   location.replace(`/portal/login.html?returnTo=${encodeURIComponent(returnTo)}`);
@@ -112,6 +115,24 @@ async function start() {
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start' });
   }
 
+  const alerts = data.map((item) => {
+    const match = item.mensaje?.match(URL_REGEX);
+    const comprobanteUrl = match ? match[1] : null;
+
+    const mensajeLimpio = comprobanteUrl
+      ? item.mensaje
+          .replace(comprobanteUrl, '')
+          .replace(/aquí:\s*$/i, '')
+          .trim()
+      : item.mensaje;
+
+    return {
+      ...item,
+      mensaje: mensajeLimpio,
+      comprobanteUrl,
+    };
+  });
+
   function showLoadError() {
     document.querySelector('.dashboard-content').innerHTML = '<div class="dashboard-panel"><p class="form-error" role="alert">No pudimos cargar la información. Revisá tu conexión e intentá actualizar.</p><button class="button button-outline" data-refresh>Actualizar</button></div>';
     document.querySelector('[data-refresh]').addEventListener('click', async () => {
@@ -168,7 +189,26 @@ function prepareView(kind, data, missions = []) {
       missions: prepareLevelMissions(data.perfil, missions),
     };
   }
-  return { alerts: data.map((alert) => ({ ...alert, fecha: dateTime(alert.fecha), donationId: alert.mensaje?.match(/#donacion-(\d+)/)?.[1] })) };
+return {
+    alerts: data.map((alert) => {
+      const match = alert.mensaje?.match(URL_REGEX);
+      const comprobanteUrl = match ? match[1] : null;
+      const mensajeLimpio = comprobanteUrl
+        ? alert.mensaje
+            .replace(comprobanteUrl, '')
+            .replace(/aquí:\s*$/i, '')
+            .trim()
+        : alert.mensaje;
+
+      return {
+        ...alert,
+        mensaje: mensajeLimpio,
+        comprobanteUrl,
+        fecha: dateTime(alert.fecha),
+        donationId: alert.mensaje?.match(/#donacion-(\d+)/)?.[1],
+      };
+    }),
+  };
 }
 
 function normalizeLevel(value) {

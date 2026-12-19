@@ -92,3 +92,20 @@ export function extractDonorContacts(donor) {
 
   return { email, phone };
 }
+
+export const PHONE_PREFIX = '54911';
+
+export function formatPhoneWithPrefix(rawValue, prefix = PHONE_PREFIX) {
+  const digits = String(rawValue || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith(prefix)) return digits;
+  return `${prefix}${digits}`;
+}
+
+export function stripPhonePrefix(rawValue, prefix = PHONE_PREFIX) {
+  const trimmed = String(rawValue || '').trim();
+  if (!trimmed) return '';
+  const digits = trimmed.replace(/\D/g, '');
+  if (digits.startsWith(prefix)) return digits.slice(prefix.length);
+  return trimmed.replace(/^\+?54\s*9?\s*11[\s-]*/, '');
+}

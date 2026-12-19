@@ -13,6 +13,57 @@ import alertsSource from '../views/templates/entidad-beneficiaria-avisos.hbs?raw
 import alertItemsSource from '../views/templates/entidad-beneficiaria-aviso-items.hbs?raw';
 import '../views/styles/index.css';
 
+const URL_REGEX = /https?:\/\/[^\s<>"']+/gi;
+
+function splitTrailingPunctuation(rawUrl) {
+  let url = rawUrl;
+  let trailing = '';
+  while (
+    /[.,;:!?]$/.test(url) ||
+    (url.endsWith(')') && (url.match(/\(/g)?.length ?? 0) < (url.match(/\)/g)?.length ?? 0))
+  ) {
+    trailing = url.slice(-1) + trailing;
+    url = url.slice(0, -1);
+  }
+  return { url, trailing };
+}
+
+Handlebars.registerHelper('linkify', (value) => {
+  if (typeof value !== 'string' || !value) return '';
+
+  let result = '';
+  let lastIndex = 0;
+
+  for (const match of value.matchAll(URL_REGEX)) {
+    const start = match.index;
+    const { url, trailing } = splitTrailingPunctuation(match[0]);
+
+    result += Handlebars.escapeExpression(value.slice(lastIndex, start));
+
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        const label = /^\/api\/comprobantes\/[^/]+\/?$/.test(parsed.pathname)
+          ? 'Ver comprobante'
+          : url;
+        const safeHref = Handlebars.escapeExpression(parsed.href);
+        const safeLabel = Handlebars.escapeExpression(label);
+        result += `<a class="alert-link" href="${safeHref}" target="_blank" rel="noopener noreferrer">${safeLabel}</a>`;
+      } else {
+        result += Handlebars.escapeExpression(url);
+      }
+    } catch {
+      result += Handlebars.escapeExpression(url);
+    }
+
+    result += Handlebars.escapeExpression(trailing);
+    lastIndex = start + match[0].length;
+  }
+
+  result += Handlebars.escapeExpression(value.slice(lastIndex));
+  return new Handlebars.SafeString(result);
+});
+
 Handlebars.registerPartial('numberStepper', numberStepperSource);
 Handlebars.registerPartial('needTypeFields', needTypeFieldsSource);
 const renderShell = Handlebars.compile(shellSource);

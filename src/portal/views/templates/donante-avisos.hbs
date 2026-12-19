@@ -1,2 +1,31 @@
-<header class="page-heading"><div><h1>Mis avisos</h1><p>Novedades sobre tus donaciones y tu participación.</p></div><button class="button button-outline" type="button" data-refresh>Actualizar</button></header>
-{{#if alerts.length}}<div class="alerts-list" role="region" aria-label="Listado de avisos" aria-live="polite">{{#each alerts}}<article class="dashboard-panel"><h2>{{asunto}}</h2>{{#if fecha}}<p class="donation-date">{{fecha}}</p>{{/if}}<p>{{mensaje}}</p>{{#if donationId}}<a class="button button-outline" href="/portal/donante-donaciones.html#donacion-{{donationId}}">Ver trazabilidad</a>{{/if}}</article>{{/each}}</div>{{else}}<p class="empty-message" role="status">Todavía no recibiste avisos.</p>{{/if}}
+<header class="page-heading">
+    <div>
+        <h1>Mis avisos</h1>
+        <p>Novedades sobre tus donaciones y tu participación.</p>
+    </div>
+    <button class="button button-outline" type="button" data-refresh>Actualizar</button>
+</header>
+
+{{#if alerts.length}}
+<div class="alerts-list" role="region" aria-label="Listado de avisos" aria-live="polite">
+    {{#each alerts}}
+    <article class="dashboard-panel">
+        <h2>{{asunto}}</h2>
+        {{#if fecha}}<p class="donation-date">{{fecha}}</p>{{/if}}
+        <p>{{mensaje}}</p>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem;">
+            {{#if donationId}}
+            <a class="button button-outline" href="/portal/donante-donaciones.html#donacion-{{donationId}}">Ver
+                trazabilidad</a>
+            {{/if}}
+            {{#if comprobanteUrl}}
+            <a class="button" href="{{comprobanteUrl}}" target="_blank" rel="noopener noreferrer">Ver comprobante</a>
+            {{/if}}
+        </div>
+    </article>
+    {{/each}}
+</div>
+{{else}}
+<p class="empty-message" role="status">Todavía no recibiste avisos.</p>
+{{/if}}

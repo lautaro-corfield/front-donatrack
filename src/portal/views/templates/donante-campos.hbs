@@ -106,7 +106,11 @@
     {{/if}}
     <label class="field">
       <span data-phone-label>Teléfono / Móvil</span>
-      <input name="telefono" type="tel" autocomplete="tel" placeholder="Ej. +54 11 5555-5555" data-donor-contact-phone />
+      <div class="phone-input-group">
+        <span class="phone-prefix-addon" aria-hidden="true">+54 9 11</span>
+        <input name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ej. 4567-8901" data-donor-contact-phone />
+      </div>
+      <span class="field-subhint">Ingresá tu número sin 0 ni 15 (se guardará con prefijo 54911).</span>
     </label>
     <label class="field">
       <span>Canal preferido</span>

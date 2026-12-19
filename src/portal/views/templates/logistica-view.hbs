@@ -7,239 +7,239 @@
 </header>
 
 <p id="logistics-notice" class="status-message{{#if feedback.error}} form-error{{/if}}"
-  role="{{#if feedback.error}}alert{{else}}status{{/if}}" aria-live="polite" {{#unless feedback}}hidden{{/unless}}>{{feedback.text}}</p>
+  role="{{#if feedback.error}}alert{{else}}status{{/if}}" aria-live="polite" {{#unless feedback}}hidden{{/unless}}>
+  {{feedback.text}}</p>
 
 {{#if isChoferes}}
-  <section id="choferes" class="dashboard-panel logistics-section" aria-labelledby="drivers-title">
-    <div class="section-heading-row">
-      <div>
-        <h2 id="drivers-title">Choferes</h2>
-        <p>Personas habilitadas para conducir recorridos.</p>
-      </div>
+<section id="choferes" class="dashboard-panel logistics-section" aria-labelledby="drivers-title">
+  <div class="section-heading-row">
+    <div>
+      <h2 id="drivers-title">Choferes</h2>
+      <p>Personas habilitadas para conducir recorridos.</p>
     </div>
-    <details class="resource-disclosure">
-      <summary class="button button-outline">Nuevo chofer</summary>
-      <form class="registration-form resource-form" data-resource-form="chofer">
-        <label class="field"><span>Nombre</span><input name="nombre" autocomplete="given-name" placeholder="Ej. Martín" required /></label>
-        <label class="field"><span>Apellido</span><input name="apellido" autocomplete="family-name" placeholder="Ej. López" required /></label>
-        <label class="field"><span>DNI</span><input name="dni" inputmode="numeric" pattern="[0-9]{7,8}" minlength="7" maxlength="8" placeholder="Ej. 35123456" required /></label>
-        <button class="button button-primary" type="submit">Guardar chofer</button>
-      </form>
-    </details>
-    {{#if choferes.loading}}
-      <ul class="resource-list resource-skeleton-list" aria-hidden="true">
-        <li class="resource-skeleton-item"><div class="skeleton-box skeleton-title skeleton-w-60"></div><div class="skeleton-box skeleton-sub skeleton-w-50"></div></li>
-        <li class="resource-skeleton-item"><div class="skeleton-box skeleton-title skeleton-w-70"></div><div class="skeleton-box skeleton-sub skeleton-w-50"></div></li>
-        <li class="resource-skeleton-item"><div class="skeleton-box skeleton-title skeleton-w-55"></div><div class="skeleton-box skeleton-sub skeleton-w-50"></div></li>
-      </ul>
-    {{else if choferes.error}}
-      <p class="form-error" role="alert">{{choferes.error}}</p>
-    {{else if choferes.items.length}}
-      <ul class="resource-list">
-        {{#each choferes.items}}
-        <li><strong>{{nombre}} {{apellido}}</strong><span>DNI {{dni}}</span></li>
-        {{/each}}
-      </ul>
-    {{else}}
-      <p class="empty-state">Todavía no hay choferes registrados.</p>
-    {{/if}}
-  </section>
+  </div>
+  <details class="resource-disclosure">
+    <summary class="button button-outline">Nuevo chofer</summary>
+    <form class="registration-form resource-form" data-resource-form="chofer">
+      <label class="field"><span>Nombre</span><input name="nombre" autocomplete="given-name" placeholder="Ej. Martín"
+          required /></label>
+      <label class="field"><span>Apellido</span><input name="apellido" autocomplete="family-name"
+          placeholder="Ej. López" required /></label>
+      <label class="field"><span>DNI</span><input name="dni" inputmode="numeric" pattern="[0-9]{7,8}" minlength="7"
+          maxlength="8" placeholder="Ej. 35123456" required /></label>
+      <button class="button button-primary" type="submit">Guardar chofer</button>
+    </form>
+  </details>
+  {{#if choferes.loading}}
+  <ul class="resource-list resource-skeleton-list" aria-hidden="true">
+    <li class="resource-skeleton-item">
+      <div class="skeleton-box skeleton-title skeleton-w-60"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-50"></div>
+    </li>
+    <li class="resource-skeleton-item">
+      <div class="skeleton-box skeleton-title skeleton-w-70"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-50"></div>
+    </li>
+    <li class="resource-skeleton-item">
+      <div class="skeleton-box skeleton-title skeleton-w-55"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-50"></div>
+    </li>
+  </ul>
+  {{else if choferes.error}}
+  <p class="form-error" role="alert">{{choferes.error}}</p>
+  {{else if choferes.items.length}}
+  <ul class="resource-list">
+    {{#each choferes.items}}
+    <li><strong>{{nombre}} {{apellido}}</strong><span>DNI {{dni}}</span></li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="empty-state">Todavía no hay choferes registrados.</p>
+  {{/if}}
+</section>
 
 {{else if isCamiones}}
-  <section id="camiones" class="dashboard-panel logistics-section" aria-labelledby="trucks-title">
-    <div class="section-heading-row">
-      <div>
-        <h2 id="trucks-title">Camiones</h2>
-        <p>Flota disponible para asignar a recorridos.</p>
-      </div>
+<section id="camiones" class="dashboard-panel logistics-section" aria-labelledby="trucks-title">
+  <div class="section-heading-row">
+    <div>
+      <h2 id="trucks-title">Camiones</h2>
+      <p>Flota disponible para asignar a recorridos.</p>
     </div>
-    <details class="resource-disclosure">
-      <summary class="button button-outline">Nuevo camión</summary>
-      <form class="registration-form resource-form" data-resource-form="camion">
-        <label class="field"><span>Patente</span><input name="patente" autocomplete="off" placeholder="Ej. AA123BB" required /></label>
-        <label class="field"><span>Marca</span><input name="marca" placeholder="Ej. Mercedes-Benz" required /></label>
-        <label class="field"><span>Modelo</span><input name="modelo" placeholder="Ej. Sprinter" required /></label>
-        <label class="field"><span>Capacidad de carga (kg)</span><input name="capacidadCarga" type="number" min="0.001" step="any" placeholder="Ej. 1500" required /></label>
-        <label class="field"><span>Volumen (m³)</span><input name="volumen" type="number" min="0.001" step="any" placeholder="Ej. 12" required /></label>
-        <label class="field"><span>Altura (m)</span><input name="altura" type="number" min="0.001" step="any" placeholder="Ej. 2.5" required /></label>
-        <button class="button button-primary" type="submit">Guardar camión</button>
-      </form>
-    </details>
-    {{#if camiones.loading}}
-      <ul class="resource-list resource-skeleton-list" aria-hidden="true">
-        <li class="resource-skeleton-item"><div class="skeleton-box skeleton-title skeleton-w-65"></div><div class="skeleton-box skeleton-sub skeleton-w-55"></div></li>
-        <li class="resource-skeleton-item"><div class="skeleton-box skeleton-title skeleton-w-75"></div><div class="skeleton-box skeleton-sub skeleton-w-50"></div></li>
-        <li class="resource-skeleton-item"><div class="skeleton-box skeleton-title skeleton-w-60"></div><div class="skeleton-box skeleton-sub skeleton-w-55"></div></li>
-      </ul>
-    {{else if camiones.error}}
-      <p class="form-error" role="alert">{{camiones.error}}</p>
-    {{else if camiones.items.length}}
-      <ul class="resource-list">
-        {{#each camiones.items}}
-        <li><strong>{{patente}} · {{marca}} {{modelo}}</strong><span>{{capacidadCarga}} kg · {{volumen}} m³</span></li>
-        {{/each}}
-      </ul>
-    {{else}}
-      <p class="empty-state">Todavía no hay camiones registrados.</p>
-    {{/if}}
-  </section>
+  </div>
+  <details class="resource-disclosure">
+    <summary class="button button-outline">Nuevo camión</summary>
+    <form class="registration-form resource-form" data-resource-form="camion">
+      <label class="field"><span>Patente</span><input name="patente" autocomplete="off" placeholder="Ej. AA123BB"
+          required /></label>
+      <label class="field"><span>Marca</span><input name="marca" placeholder="Ej. Mercedes-Benz" required /></label>
+      <label class="field"><span>Modelo</span><input name="modelo" placeholder="Ej. Sprinter" required /></label>
+      <label class="field"><span>Capacidad de carga (kg)</span><input name="capacidadCarga" type="number" min="0.001"
+          step="any" placeholder="Ej. 1500" required /></label>
+      <label class="field"><span>Volumen (m³)</span><input name="volumen" type="number" min="0.001" step="any"
+          placeholder="Ej. 12" required /></label>
+      <label class="field"><span>Altura (m)</span><input name="altura" type="number" min="0.001" step="any"
+          placeholder="Ej. 2.5" required /></label>
+      <button class="button button-primary" type="submit">Guardar camión</button>
+    </form>
+  </details>
+  {{#if camiones.loading}}
+  <ul class="resource-list resource-skeleton-list" aria-hidden="true">
+    <li class="resource-skeleton-item">
+      <div class="skeleton-box skeleton-title skeleton-w-65"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-55"></div>
+    </li>
+    <li class="resource-skeleton-item">
+      <div class="skeleton-box skeleton-title skeleton-w-75"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-50"></div>
+    </li>
+    <li class="resource-skeleton-item">
+      <div class="skeleton-box skeleton-title skeleton-w-60"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-55"></div>
+    </li>
+  </ul>
+  {{else if camiones.error}}
+  <p class="form-error" role="alert">{{camiones.error}}</p>
+  {{else if camiones.items.length}}
+  <ul class="resource-list">
+    {{#each camiones.items}}
+    <li><strong>{{patente}} · {{marca}} {{modelo}}</strong><span>{{capacidadCarga}} kg · {{volumen}} m³</span></li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="empty-state">Todavía no hay camiones registrados.</p>
+  {{/if}}
+</section>
 
 {{else if isHistorial}}
-  <section id="historial-recorridos" class="logistics-section" aria-labelledby="history-routes-title">
-    <h2 id="history-routes-title" class="sr-only">Recorridos completados</h2>
-    {{#if historial.loading}}
-      <div class="route-list" aria-hidden="true">
-        <article class="dashboard-panel route-card route-skeleton-card">
-          <div class="skeleton-box skeleton-title skeleton-w-50"></div>
-          <div class="skeleton-box skeleton-sub skeleton-w-65"></div>
-          <div class="skeleton-box donante-skeleton-input"></div>
-        </article>
-        <article class="dashboard-panel route-card route-skeleton-card">
-          <div class="skeleton-box skeleton-title skeleton-w-55"></div>
-          <div class="skeleton-box skeleton-sub skeleton-w-60"></div>
-          <div class="skeleton-box donante-skeleton-input"></div>
-        </article>
-      </div>
-    {{else if historial.error}}
-      <p class="dashboard-panel form-error" role="alert">{{historial.error}}</p>
-    {{else if recorridosCompletados.length}}
-      <div class="route-list">
-        {{#each recorridosCompletados}}
-        <article class="dashboard-panel route-card">
-          <header class="route-heading">
-            <div>
-              <h3>Ruta {{ruta.id}}</h3>
-              <p>Chofer: {{ruta.choferNombre}} · Camión: {{ruta.camionPatente}}</p>
-            </div>
-            <span class="status-badge status-delivered">{{estadoEtiqueta}}</span>
-          </header>
-          {{#each ruta.paradas}}
-          <section class="route-stop">
-            <h4>Parada {{orden}} · {{direccion}}</h4>
-            {{#each envios}}
-            <div class="shipment-progress">
-              <p>{{> segmentoTitulo}} · {{entidad}} <span class="status-chip{{#if entregaFallida}} status-chip-warning{{/if}}">{{estadoEntrega}}</span></p>
-              <ol class="delivery-steps" aria-label="Progreso del envío">
-                {{#each pasos}}<li class="{{clase}}" {{#if actual}}aria-current="step"{{/if}}>{{nombre}}</li>{{/each}}
-              </ol>
-            </div>
-            {{/each}}
-          </section>
-          {{/each}}
-        </article>
+<section id="historial-recorridos" class="logistics-section" aria-labelledby="history-routes-title">
+  <h2 id="history-routes-title" class="sr-only">Recorridos completados</h2>
+  {{#if historial.loading}}
+  <div class="route-list" aria-hidden="true">
+    <article class="dashboard-panel route-card route-skeleton-card">
+      <div class="skeleton-box skeleton-title skeleton-w-50"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-65"></div>
+      <div class="skeleton-box donante-skeleton-input"></div>
+    </article>
+    <article class="dashboard-panel route-card route-skeleton-card">
+      <div class="skeleton-box skeleton-title skeleton-w-55"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-60"></div>
+      <div class="skeleton-box donante-skeleton-input"></div>
+    </article>
+  </div>
+  {{else if historial.error}}
+  <p class="dashboard-panel form-error" role="alert">{{historial.error}}</p>
+  {{else if recorridosCompletados.length}}
+  <div class="route-list">
+    {{#each recorridosCompletados}}
+    <article class="dashboard-panel route-card">
+      <header class="route-heading">
+        <div>
+          <h3>Ruta {{ruta.id}}</h3>
+          <p>Chofer: {{ruta.choferNombre}} · Camión: {{ruta.camionPatente}}</p>
+        </div>
+        <span class="status-badge {{#if rutaFallida}}status-warning{{else}}status-delivered{{/if}}">{{estadoEtiqueta}}</span>
+      </header>
+      {{#each paradas}}
+      <section class="route-stop">
+        <h4>Parada {{orden}} · {{direccion}}</h4>
+        {{#each envios}}
+        <div class="shipment-progress">
+          <p>
+            <strong>{{#if titulo}}{{titulo}}{{else}}{{> segmentoTitulo}}{{/if}}</strong>
+            {{#if subcategoria}} · {{subcategoria}}{{/if}}
+            {{#if donacionSegmentadaId}} <span class="muted">(segmento #{{donacionSegmentadaId}})</span>{{/if}}
+            {{#if entidad}} · {{entidad}}{{/if}}
+            <span class="status-chip{{#if entregaFallida}} status-chip-warning{{/if}}">
+              {{#if estadoEntrega}}{{estadoEntrega}}{{else}}{{estado}}{{/if}}
+            </span>
+          </p>
+          {{#if pasos.length}}
+          <ol class="delivery-steps" aria-label="Progreso del envío">
+            {{#each pasos}}<li class="{{clase}}" {{#if actual}}aria-current="step" {{/if}}>{{nombre}}</li>{{/each}}
+          </ol>
+          {{/if}}
+        </div>
         {{/each}}
-      </div>
-    {{else}}
-      <p class="dashboard-panel empty-state">Todavía no hay recorridos completados en el historial.</p>
-    {{/if}}
-  </section>
+      </section>
+      {{/each}}
+    </article>
+    {{/each}}
+  </div>
+  {{else}}
+  <p class="dashboard-panel empty-state">Todavía no hay recorridos completados en el historial.</p>
+  {{/if}}
+</section>
 
 {{else}}
-  <section id="preparar-ruta" class="dashboard-panel logistics-section" aria-labelledby="route-form-title">
-    <h2 id="route-form-title">Preparar ruta</h2>
-    {{#if pending}}<p class="pending-route">Hay una solicitud de ruta pendiente para reintentar. La selección se conserva en este navegador.</p>{{/if}}
-    <form id="route-form" class="registration-form">
-      {{#unless pending}}
-      <div class="form-grid">
-        <label class="field">
-          <span>Chofer</span>
-          {{#if choferes.loading}}
-            <div class="skeleton-box donante-skeleton-input" aria-hidden="true"></div>
-          {{else}}
-            <select name="choferId" required>
-              <option value="">Seleccioná un chofer</option>
-              {{#each choferes.items}}<option value="{{id}}">{{nombre}} {{apellido}}</option>{{/each}}
-            </select>
-          {{/if}}
-        </label>
-        <label class="field">
-          <span>Camión</span>
-          {{#if camiones.loading}}
-            <div class="skeleton-box donante-skeleton-input" aria-hidden="true"></div>
-          {{else}}
-            <select name="camionId" required>
-              <option value="">Seleccioná un camión</option>
-              {{#each camiones.items}}<option value="{{id}}">{{patente}} · {{marca}} {{modelo}}</option>{{/each}}
-            </select>
-          {{/if}}
-        </label>
-      </div>
-      <fieldset class="segment-fieldset">
-        <legend>Segmentos disponibles</legend>
-        {{#if segmentos.loading}}
-          <div class="skeleton-segments" aria-hidden="true">
-            <div class="skeleton-segment-block"><div class="skeleton-box skeleton-title skeleton-w-60"></div><div class="skeleton-box skeleton-sub skeleton-w-75"></div></div>
-            <div class="skeleton-segment-block"><div class="skeleton-box skeleton-title skeleton-w-55"></div><div class="skeleton-box skeleton-sub skeleton-w-70"></div></div>
-          </div>
-        {{else if segmentos.error}}
-          <p class="form-error" role="alert">{{segmentos.error}}</p>
-        {{else if segmentos.items.length}}
-          <ul class="segment-list">
-            {{#each segmentos.items}}
-            <li><label><input type="checkbox" name="segmento" value="{{id}}" /><span>{{> segmentoTitulo}}<span>{{cantidad}} {{unidad}} · {{entidad}} · {{direccion}}</span></span></label></li>
-            {{/each}}
-          </ul>
-        {{else}}
-          <p class="empty-state">Las donaciones asignadas con dirección de entrega aparecerán acá.</p>
-        {{/if}}
-      </fieldset>
-      {{/unless}}
-      <button class="button button-primary" type="submit" {{#if routeFormLoading}}disabled{{/if}}>{{#if pending}}Reintentar preparación{{else}}Crear ruta{{/if}}</button>
-    </form>
-  </section>
 
-  <section id="recorridos" class="logistics-section" aria-labelledby="routes-title">
-    <div class="section-heading-row">
-      <div>
-        <h2 id="routes-title">Recorridos actuales</h2>
-        <p>Iniciá las rutas activas y registrá la llegada a cada destino.</p>
-      </div>
-    </div>
-    {{#if recorridos.loading}}
-      <div class="route-list" aria-hidden="true">
-        <article class="dashboard-panel route-card route-skeleton-card">
-          <div class="skeleton-box skeleton-title skeleton-w-50"></div>
-          <div class="skeleton-box skeleton-sub skeleton-w-65"></div>
-          <div class="skeleton-box donante-skeleton-input"></div>
-        </article>
-      </div>
-    {{else if recorridos.error}}
-      <p class="dashboard-panel form-error" role="alert">{{recorridos.error}}</p>
-    {{else if recorridosActuales.length}}
-      <div class="route-list">
-        {{#each recorridosActuales}}
-        <article class="dashboard-panel route-card">
-          <header class="route-heading">
-            <div>
-              <h3>Ruta {{ruta.id}}</h3>
-              <p>Chofer: {{ruta.choferNombre}} · Camión: {{ruta.camionPatente}}</p>
-            </div>
-            {{#if ruta.tieneSegmentosPendientes}}
-            <button class="button button-primary" type="button" data-route-start="{{ruta.id}}">Iniciar recorrido</button>
+<section id="recorridos" class="logistics-section" aria-labelledby="routes-title">
+  {{#if recorridos.loading}}
+  <div class="route-list" aria-hidden="true">
+    <article class="dashboard-panel route-card route-skeleton-card">
+      <div class="skeleton-box skeleton-title skeleton-w-50"></div>
+      <div class="skeleton-box skeleton-sub skeleton-w-65"></div>
+      <div class="skeleton-box donante-skeleton-input"></div>
+    </article>
+  </div>
+  {{else if recorridos.error}}
+  <p class="dashboard-panel form-error" role="alert">{{recorridos.error}}</p>
+  {{else if recorridosActuales.length}}
+  <div class="route-list">
+    {{#each recorridosActuales}}
+    <article class="dashboard-panel route-card">
+      <header class="route-heading">
+        <div>
+          <h3>Ruta {{ruta.id}}</h3>
+          <p>Chofer: {{ruta.choferNombre}} · Camión: {{ruta.camionPatente}}</p>
+        </div>
+        {{#if ruta.puedeIniciar}}
+        <button class="button button-primary" type="button" data-route-start="{{ruta.id}}">Iniciar recorrido</button>
+        {{else if ruta.iniciada}}
+        <span class="status-badge">En curso</span>
+        {{/if}}
+      </header>
+      {{#each paradas}}
+      <section class="route-stop">
+        <h4>Parada {{orden}} · {{direccion}}</h4>
+        {{#each envios}}
+        <div class="shipment-progress">
+          <p>
+            <strong>{{#if titulo}}{{titulo}}{{else}}{{> segmentoTitulo}}{{/if}}</strong>
+            {{#if subcategoria}} · {{subcategoria}}{{/if}}
+            {{#if donacionSegmentadaId}} <span class="muted">(segmento #{{donacionSegmentadaId}})</span>{{/if}}
+            {{#if entidad}} · {{entidad}}{{/if}}
+            {{#if estadoEntrega}}
+            <span class="status-chip{{#if entregaFallida}} status-chip-warning{{/if}}">{{estadoEntrega}}</span>
+            {{else if estado}}
+            <span class="status-chip{{#if entregaFallida}} status-chip-warning{{/if}}">{{estado}}</span>
             {{/if}}
-          </header>
-          {{#each ruta.paradas}}
-          <section class="route-stop">
-            <h4>Parada {{orden}} · {{direccion}}</h4>
-            {{#each envios}}
-            <div class="shipment-progress">
-              <p>{{> segmentoTitulo}} · {{entidad}}</p>
-              <ol class="delivery-steps" aria-label="Progreso del envío">
-                {{#each pasos}}<li class="{{clase}}" {{#if actual}}aria-current="step"{{/if}}>{{nombre}}</li>{{/each}}
-              </ol>
-              {{#if recepcionReclamada}}<p class="status-chip status-chip-warning">Recepción reclamada por la entidad</p>{{/if}}
-              {{#if registrarLlegada}}<button class="button button-outline" type="button" data-route-arrival data-route-id="{{../../ruta.id}}" data-segment-id="{{id}}">Registrar llegada</button>{{/if}}
-              {{#if puedeFallar}}<button class="button button-outline" type="button" data-shipment-fail data-route-id="{{../../ruta.id}}" data-segment-id="{{id}}">Marcar envío como fallido</button>{{/if}}
-              {{#if esperandoConfirmacion}}<p class="empty-state">Llegada registrada. Falta la confirmación de la entidad.</p>{{/if}}
-            </div>
-            {{/each}}
-          </section>
-          {{/each}}
-        </article>
+          </p>
+          {{#if pasos.length}}
+          <ol class="delivery-steps" aria-label="Progreso del envío">
+            {{#each pasos}}<li class="{{clase}}" {{#if actual}}aria-current="step" {{/if}}>{{nombre}}</li>{{/each}}
+          </ol>
+          {{/if}}
+          {{#if recepcionReclamada}}<p class="status-chip status-chip-warning">Recepción reclamada por la entidad</p>
+          {{/if}}
+          {{#if registrarLlegada}}
+          <button class="button button-outline" type="button" data-route-arrival data-route-id="{{../../ruta.id}}"
+            data-segment-id="{{id}}">
+            Registrar llegada
+          </button>
+          {{/if}}
+          {{#if puedeFallar}}<button class="button button-outline" type="button" data-shipment-fail
+            data-route-id="{{../../ruta.id}}" data-segment-id="{{id}}">Marcar envío como fallido</button>{{/if}}
+          {{#if esperandoConfirmacion}}<p class="empty-state">Llegada registrada. Falta la confirmación de la entidad.
+          </p>{{/if}}
+        </div>
         {{/each}}
-      </div>
-    {{else}}
-      <p class="dashboard-panel empty-state">No hay recorridos activos en este momento.</p>
-    {{/if}}
-  </section>
+      </section>
+      {{/each}}
+    </article>
+    {{/each}}
+  </div>
+  {{else}}
+  <p class="dashboard-panel empty-state">No hay recorridos activos en este momento.</p>
+  {{/if}}
+</section>
 {{/if}}

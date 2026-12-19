@@ -1,5 +1,6 @@
 import Handlebars from 'handlebars';
 import { api } from '../models/api.js';
+import { formatPhoneWithPrefix } from '../models/formatters.js';
 import { extractGoogleEmail } from '../models/google.js';
 import { saveSession } from '../models/session.js';
 import { bindTwoStepWizard } from './ui.js';
@@ -40,7 +41,7 @@ bindTwoStepWizard({
 async function payload(emailOverride = '') {
   const values = new FormData(form);
   const email = (emailOverride || String(values.get('email') || '')).trim();
-  const phone = String(values.get('telefono') || '').trim();
+  const phone = formatPhoneWithPrefix(values.get('telefono'));
   const address = {
     calle1: String(values.get('calle') || '').trim(),
     altura: Number(values.get('altura')),

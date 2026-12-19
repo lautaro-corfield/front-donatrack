@@ -6,7 +6,7 @@
         {{#if confirmed}}<span class="status-badge">Recepción confirmada</span>{{else}}{{#if canConfirm}}<span class="status-badge">Esperando confirmación</span>{{/if}}{{/if}}
       </div>
       {{#if fechaLabel}}<p class="donation-date">{{fechaLabel}}</p>{{/if}}
-      <p>{{mensaje}}</p>
+      <p>{{linkify mensaje}}</p>
       {{#if hasDelivery}}
         <dl class="delivery-details">
           <div><dt>Donación</dt><dd>{{donationDescription}}</dd></div>

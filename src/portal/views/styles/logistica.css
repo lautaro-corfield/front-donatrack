@@ -7,6 +7,53 @@
   margin-top: 0;
 }
 
+.delivery-steps li.is-active {
+  border-top-color: #0f766e;
+  color: #334155;
+}
+
+.delivery-steps li.is-current {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.delivery-steps li.is-active.is-failed {
+  border-top-color: #d97706;
+}
+
+.status-badge.status-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.progress-step .step-bar {
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  margin-bottom: 4px;
+}
+.progress-step.is-active .step-bar {
+  background: #0f766e;
+}
+.progress-step.is-active.is-failed .step-bar {
+  background: #d97706;
+}
+.progress-step .step-label {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+.progress-step.is-current .step-label {
+  font-weight: 700;
+  color: #0f172a;
+}
+
 .section-heading-row,
 .route-heading {
   display: flex;

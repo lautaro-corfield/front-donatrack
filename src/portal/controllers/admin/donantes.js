@@ -2,7 +2,7 @@ import Handlebars from 'handlebars';
 import { api } from '../../models/api.js';
 import { cachedGet, clearCache } from '../../models/cache.js';
 import { bindDonanteFormControls, buildDonantePayload, validateDonanteExtraFields } from '../../models/donante-form.js';
-import { extractDonorContacts } from '../../models/formatters.js';
+import { extractDonorContacts, formatPhoneWithPrefix, stripPhonePrefix } from '../../models/formatters.js';
 import {
   DEFAULT_PAGE_SIZE,
   bindPaginationControls,
@@ -193,7 +193,7 @@ export function bindDonantes(bindRows = true) {
         edit.dataset.kind = human ? 'humano' : 'juridico';
         edit.elements.originalEmail.value = email;
         edit.elements.email.value = contactOf(p, 'EMAIL') || email;
-        edit.elements.telefono.value = contactOf(p, 'SMS') || contactOf(p, 'WHATSAPP');
+        edit.elements.telefono.value = stripPhonePrefix(contactOf(p, 'SMS') || contactOf(p, 'WHATSAPP'));
         edit.elements.calle.value = p.direccion?.calle1 || p.direccion?.calle || '';
         edit.elements.altura.value = p.direccion?.altura || '';
         document.querySelector('#edit-human-fields').hidden = !human;
@@ -224,7 +224,7 @@ export function bindDonantes(bindRows = true) {
     const fd = new FormData(edit);
     const human = edit.dataset.kind === 'humano';
     const email = String(fd.get('email') || '').trim();
-    const phone = String(fd.get('telefono') || '').trim();
+    const phone = formatPhoneWithPrefix(fd.get('telefono'));
     const medium = phone ? { medio: 'SMS', valor: phone } : null;
     const body = {
       ...(human

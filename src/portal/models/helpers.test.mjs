@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cachedGet, clearCache } from './cache.js';
-import { errorMessage, escapeHtml, extractDonorContacts, formatEntidadBeneficiariaAddress, statusMeta } from './formatters.js';
+import {
+  errorMessage,
+  escapeHtml,
+  extractDonorContacts,
+  formatEntidadBeneficiariaAddress,
+  formatPhoneWithPrefix,
+  statusMeta,
+  stripPhonePrefix,
+} from './formatters.js';
 import { extractGoogleEmail } from './google.js';
 import {
   addSubcategoryToCache,
@@ -337,4 +345,13 @@ test('cachedGet returns cached data until invalidated with clearCache', async ()
   const third = await cachedGet('donaciones:1:50', fetchDonations, { storage });
   assert.deepEqual(third, { items: [2] });
   assert.equal(calls, 2);
+});
+
+test('formatPhoneWithPrefix and stripPhonePrefix normalize 54911 prefix cleanly', () => {
+  assert.equal(formatPhoneWithPrefix('5555-1234'), '5491155551234');
+  assert.equal(formatPhoneWithPrefix('5491155551234'), '5491155551234');
+  assert.equal(formatPhoneWithPrefix('   '), '');
+  assert.equal(stripPhonePrefix('5491155551234'), '55551234');
+  assert.equal(stripPhonePrefix('+54 9 11 5555-1234'), '55551234');
+  assert.equal(stripPhonePrefix(''), '');
 });

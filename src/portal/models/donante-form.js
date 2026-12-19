@@ -1,4 +1,5 @@
 import { bindOptionGroup } from '../controllers/ui.js';
+import { formatPhoneWithPrefix } from './formatters.js';
 
 const REQUIRED_HUMAN_FIELDS = ['nombre', 'apellido', 'documento', 'edad'];
 const REQUIRED_LEGAL_FIELDS = ['razonSocial', 'cuit', 'rubro'];
@@ -97,7 +98,7 @@ export function validateDonanteExtraFields(form, tipo) {
 export function buildDonantePayload(form, tipo, emailOverride = '') {
   const values = new FormData(form);
   const email = (emailOverride || String(values.get('email') || '')).trim();
-  const phone = String(values.get('telefono') || '').trim();
+  const phone = formatPhoneWithPrefix(values.get('telefono'));
   const preferred = String(values.get('canal') || 'EMAIL');
   const contacts = email ? [{ medio: 'EMAIL', valor: email }] : [];
   if (phone) contacts.push({ medio: preferred === 'WHATSAPP' ? 'WHATSAPP' : 'SMS', valor: phone });
