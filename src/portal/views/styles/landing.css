@@ -279,6 +279,33 @@
   font-size: .875rem;
 }
 
+/* Tarjeta del ranking mensual: puesto a la izquierda, fecha a la derecha, misiones como dato principal */
+.top-donante-card .donation-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.top-donante-card h3 {
+  margin: 1rem 0 .35rem;
+}
+
+.top-donante-metric {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.top-donante-metric strong {
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .status-message {
   grid-column: 1 / -1;
   color: var(--color-text-muted);

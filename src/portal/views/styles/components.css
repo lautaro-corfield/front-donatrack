@@ -726,3 +726,10 @@
   background: #ffedd5;
   color: #9a3412;
 }
+
+/* Estado en vivo del ranking (mes en curso, provisional) */
+.status-badge.status-live {
+  color: #0f766e;
+  background: #ccfbf1;
+  border-color: #99f6e4;
+}

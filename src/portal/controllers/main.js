@@ -266,11 +266,11 @@ async function loadDeliveriesMap() {
 const RANKING_TOP3_TEMPLATE = `
   <article class="donation-card top-donante-card">
     <div class="donation-card-header">
-      <span class="badge">🏅 #{{posicion}}</span>
+      <span class="rank-badge rank-badge--{{tier}}">{{posicion}}</span>
       <span class="donation-date">{{periodo}}</span>
     </div>
     <h3>{{nombreDonante}}</h3>
-    <p>{{misionesTexto}}</p>
+    <p class="top-donante-metric"><strong>{{misiones}}</strong> {{misionesLabel}}</p>
   </article>
 `;
 
@@ -297,13 +297,16 @@ async function loadRankingMensualTop3() {
         const cant = Number(item.misionesCompletadas) || 0;
         return card({
           posicion: item.posicion,
+          tier: item.posicion <= 3 ? item.posicion : 'resto',
           nombreDonante: item.nombreDonante || 'Donante Anónimo',
           periodo: `${MESES_ES[item.mes - 1]} ${item.anio}`,
-          misionesTexto: `${cant} ${cant === 1 ? 'misión cumplida' : 'misiones cumplidas'}`,
+          misiones: cant,
+          misionesLabel: cant === 1 ? 'misión cumplida' : 'misiones cumplidas',
         });
       }).join('');
     }
-    if (info) info.textContent = `${periodo} (en curso) · Última actualización: ${hoy.toLocaleTimeString('es-AR')}`;
+    // Solo texto fijo y la hora local: no hay datos de usuario en este bloque
+    if (info) info.innerHTML = `<span class="status-badge status-live">En curso</span> <span>${periodo} · Actualizado a las ${hoy.toLocaleTimeString('es-AR')}</span>`;
   } catch {
     container.setAttribute('aria-busy', 'false');
     // Si ya había datos se conservan; solo se muestra el error cuando no hay nada que mostrar
