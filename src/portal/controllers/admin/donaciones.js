@@ -47,6 +47,12 @@ const SKELETON_ROWS = [
 
 let activeMatchmakingRequest = 0;
 
+function isAllInDeposit(donation) {
+  const segments = donation?.donacionesSegmentadas || [];
+  if (!segments.length) return false;
+  return segments.every((segment) => String(segment.estado || '').toUpperCase() === 'EN_DEPOSITO');
+}
+
 function donationsViewModel(overrides = {}) {
   const params = new URLSearchParams(location.search);
   const pagina = Math.max(1, Number.parseInt(params.get('pagina') || '1', 10) || 1);
@@ -70,8 +76,10 @@ function mapDonation(item) {
     unit: segment.unidad || '',
     entidadBeneficiaria: segment.entidadNombre || segment.entidadBeneficiariaNombre,
   }));
+  const canEditOrDelete = isAllInDeposit(item);
   return {
     ...item,
+    canEditOrDelete,
     destinations: [...new Set(segments.map((segment) => segment.entidadBeneficiaria).filter(Boolean))].join(', ') || 'Sin asignar',
     donacionesSegmentadas: segments,
   };
@@ -236,10 +244,15 @@ function bindDonationRows(scope) {
 
 function bindDeletes(scope = document) {
   scope.querySelectorAll('[data-delete]').forEach((button) => button.addEventListener('click', async () => {
-    if (!confirm(`¿Eliminar la donación “${button.dataset.description}”?`)) return;
     const donationId = button.dataset.delete;
     const row = button.closest('[data-donation-row]');
     if (!row) return;
+    if (button.disabled || row.dataset.canEditOrDelete === 'false') {
+      alert('Solo se pueden eliminar donaciones que estén en depósito.');
+      return;
+    }
+    if (!confirm(`¿Eliminar la donación “${button.dataset.description}”?`)) return;
+
     const skeletonRow = parseSingleElement(renderDonationSkeleton({ ...SKELETON_ROWS[0], id: donationId }));
     row.replaceWith(skeletonRow);
     try {
@@ -347,6 +360,7 @@ function formatDate(value, timeZone = 'UTC') {
 export function prepareDonationDetail(donation) {
   return {
     ...donation,
+    canEditOrDelete: isAllInDeposit(donation),
     // La fecha de ingreso si lleva hora real: se muestra en la zona del navegador.
     fechaIngreso: formatDate(donation.fechaIngreso, undefined),
     donacionesSegmentadas: (donation.donacionesSegmentadas || []).map((segment) => ({
@@ -378,6 +392,17 @@ export async function donationFormPage(page) {
   if (page === 'edit') {
     if (!id) throw new Error('Falta el identificador de la donación.');
     const { data } = await api.get(`/donaciones/${encodeURIComponent(id)}`);
+    if (!isAllInDeposit(data)) {
+      return `
+        <header class="page-heading">
+          <div>
+            <h1>No editable</h1>
+            <p>Solo se pueden editar donaciones que estén completamente en estado <strong>EN_DEPOSITO</strong>.</p>
+          </div>
+          <a href="/portal/admin-donaciones.html" class="button button-primary">Volver a donaciones</a>
+        </header>
+      `;
+    }
     donation = data;
   }
   return renderDonationForm({
@@ -656,9 +681,10 @@ function readGood(fd, id) {
 }
 
 export function bindEditForm() {
-  document.querySelector('#donation-form').addEventListener('submit', async (event) => {
+  const form = document.querySelector('#donation-form');
+  if (!form) return;
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const form = event.currentTarget;
     const submitBtn = form.querySelector('[type="submit"]');
     const id = new URLSearchParams(location.search).get('id');
     setButtonLoading(submitBtn, true, 'Guardando…');

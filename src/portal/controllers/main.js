@@ -10,13 +10,34 @@ import footerTemplate from '../views/templates/footer.hbs?raw';
 import landingTemplate from '../views/templates/landing.hbs?raw';
 import donationCardTemplate from '../views/templates/donation-card.hbs?raw';
 
-const markerIconUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAApCAYAAADAk4LOAAAFgUlEQVR4Aa1XA5BjWRTN2oW17d3YaZtr2962HUzbDNpjszW24mRt28p47v7zq/bXZtrp/lWnXr337j3nPCe85NcypgSFdugCpW5YoDAMRaIMqRi6aKq5E3YqDQO3qAwjVWrD8Ncq/RBpykd8oZUb/kaJutow8r1aP9II0WmLKLIsJyv1w/kqw9Ch2MYdB++12Onxee/QMwvf4/Dk/Lfp/i4nxTXtOoQ4pW5Aj7wpici1A9erdAN2OH64x8OSP9j3Ft3b7aWkTg/Fm91siTra0f9on5sQr9INejH6CUUUpavjFNq1B+Oadhxmnfa8RfEmN8VNAsQhPqF55xHkMzz3jSmChWU6f7/XZKNH+9+hBLOHYozuKQPxyMPUKkrX/K0uWnfFaJGS1QPRtZsOPtr3NsW0uyh6NNCOkU3Yz+bXbT3I8G3xE5EXLXtCXbbqwCO9zPQYPRTZ5vIDXD7U+w7rFDEoUUf7ibHIR4y6bLVPXrz8JVZEql13trxwue/uDivd3fkWRbS6/IA2bID4uk0UpF1N8qLlbBlXs4Ee7HLTfV1j54APvODnSfOWBqtKVvjgLKzF5YdEk5ewRkGlK0i33Eofffc7HT56jD7/6U+qH3Cx7SBLNntH5YIPvODnyfIXZYRVDPqgHtLs5ABHD3YzLuespb7t79FY34DjMwrVrcTuwlT55YMPvOBnRrJ4VXTdNnYug5ucHLBjEpt30701A3Ts+HEa73u6dT3FNWwflY86eMHPk+Yu+i6pzUpRrW7SNDg5JHR4KapmM5Wv2E8Tfcb1HoqqHMHU+uWDD7zg54mz5/2BSnizi9T1Dg4QQXLToGNCkb6tb1NU+QAlGr1++eADrzhn/u8Q2YZhQVlZ5+CAOtqfbhmaUCS1ezNFVm2imDbPmPng5wmz+gwh+oHDce0eUtQ6OGDIyR0uUhUsoO3vfDmmgOezH0mZN59x7MBi++WDL1g/eEiU3avlidO671bkLfwbw5XV2P8Pzo0ydy4t2/0eu33xYSOMOD8hTf4CrBtGMSoXfPLchX+J0ruSePw3LZeK0juPJbYzrhkH0io7B3k164hiGvawhOKMLkrQLyVpZg8rHFW7E2uHOL888IBPlNZ1FPzstSJM694fWr6RwpvcJK60+0HCILTBzZLFNdtAzJaohze60T8qBzyh5ZuOg5e7uwQppofEmf2++DYvmySqGBuKaicF1blQjhuHdvCIMvp8whTTfZzI7RldpwtSzL+F1+wkdZ2TBOW2gIF88PBTzD/gpeREAMEbxnJcaJHNHrpzji0gQCS6hdkEeYt9DF/2qPcEC8RM28Hwmr3sdNyht00byAut2k3gufWNtgtOEOFGUwcXWNDbdNbpgBGxEvKkOQsxivJx33iow0Vw5S6SVTrpVq11ysA2Rp7gTfPfktc6zhtXBBC+adRLshf6sG2RfHPZ5EAc4sVZ83yCN00Fk/4kggu40ZTvIEm5g24qtU4KjBrx/BTTH8ifVASAG7gKrnWxJDcU7x8X6Ecczhm3o6YicvsLXWfh3Ch1W0k8x0nXF+0fFxgt4phz8QvypiwCCFKMqXCnqXExjq10beH+UUA7+nG6mdG/Pu0f3LgFcGrl2s0kNNjpmoJ9o4B29CMO8dMT4Q5ox8uitF6fqsrJOr8qnwNbRzv6hSnG5wP+64C7h9lp30hKNtKdWjtdkbuPA19nJ7Tz3zR/ibgARbhb4AlhavcBebmTHcFl2fvYEnW0ox9xMxKBS8btJ+KiEbq9zA4RthQXDhPa0T9TEe69gWupwc6uBUphquXgf+/FrIjweHQS4/pduMe5ERUMHUd9xv8ZR98CxkS4F2n3EUrUZ10EYNw7BWm9x1GiPssi3GgiGRDKWRYZfXlON+dfNbM+GgIwYdwAAAAASUVORK5CYII=';
-
-L.Icon.Default.mergeOptions({
-  iconUrl: markerIconUrl,
-  iconRetinaUrl: markerIconUrl,
-  shadowUrl: null,
+const customMarker = L.divIcon({
+  className: 'donatrack-marker',
+  html: `<div style="
+    width: 18px;
+    height: 18px;
+    background: #0f766e;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+  "></div>`,
+  iconSize: [18, 18],
+  iconAnchor: [9, 9],
+  popupAnchor: [0, -10],
 });
+
+const CATEGORY_ICONS = {
+  ALIMENTOS: '🥫',
+  ROPA: '👕',
+  HIGIENE: '🧴',
+  MEDICAMENTOS: '💊',
+  ELECTRODOMESTICOS: '🔌',
+  MUEBLES: '🪑',
+  UTILES: '🎒',
+  OTROS: '📦',
+};
+
+let allDonations = [];
+let activeCategory = 'TODAS';
 
 function hasSession() {
   return Boolean(readSession());
@@ -44,6 +65,112 @@ function fechaCorta(value) {
   return new Date(value).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
+function primeraFotoUrl(donacion) {
+  return Array.isArray(donacion.fotosUrls) && donacion.fotosUrls.length > 0
+    ? donacion.fotosUrls[0]
+    : null;
+}
+
+function iconoPorCategoria(categoria) {
+  if (!categoria) return '📦';
+  return CATEGORY_ICONS[categoria.toUpperCase()] || '📦';
+}
+
+/* Lightbox / Modal para ver fotos en grande */
+function initLightbox() {
+  if (document.querySelector('#photo-lightbox')) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'photo-lightbox';
+  dialog.className = 'photo-lightbox';
+  dialog.innerHTML = `
+    <div class="photo-lightbox-content">
+      <button type="button" class="photo-lightbox-close" aria-label="Cerrar imagen">&times;</button>
+      <img src="" alt="" class="photo-lightbox-img" />
+      <p class="photo-lightbox-caption"></p>
+    </div>
+  `;
+  document.body.appendChild(dialog);
+
+  const img = dialog.querySelector('.photo-lightbox-img');
+  const caption = dialog.querySelector('.photo-lightbox-caption');
+  const closeBtn = dialog.querySelector('.photo-lightbox-close');
+
+  closeBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  // Delegación de eventos para fotos en cards y en popups de Leaflet
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.js-lightbox-trigger');
+    if (!trigger) return;
+    const url = trigger.getAttribute('data-photo-url');
+    const text = trigger.getAttribute('data-photo-caption') || '';
+    if (!url) return;
+    img.src = url;
+    img.alt = text;
+    caption.textContent = text;
+    dialog.showModal();
+  });
+}
+
+function renderDonationCards() {
+  const container = document.querySelector('#donations');
+  if (!container) return;
+
+  const filtradas = activeCategory === 'TODAS'
+    ? allDonations
+    : allDonations.filter((d) => (d.categoria || '').toUpperCase() === activeCategory);
+
+  if (!filtradas.length) {
+    container.innerHTML = '<p class="status-message">No hay entregas para esta categoría todavía.</p>';
+    return;
+  }
+
+  const card = Handlebars.compile(donationCardTemplate);
+  container.innerHTML = filtradas.map((donacion) => card({
+    category: donacion.categoria || 'Sin categoría',
+    placeholderIcon: iconoPorCategoria(donacion.categoria),
+    description: descripcionDonacion(donacion),
+    entidadBeneficiaria: donacion.entidad || 'una entidad beneficiaria',
+    date: fechaCorta(donacion.fechaEntrega),
+    fotoUrl: primeraFotoUrl(donacion),
+  })).join('');
+}
+
+function renderCategoryFilters() {
+  const container = document.querySelector('#donations');
+  if (!container || document.querySelector('#donation-filters')) return;
+
+  const categorias = Array.from(
+    new Set(allDonations.map((d) => (d.categoria || '').toUpperCase()).filter(Boolean))
+  );
+  if (categorias.length <= 1) return;
+
+  const filterBar = document.createElement('div');
+  filterBar.id = 'donation-filters';
+  filterBar.className = 'donation-filters';
+
+  const opciones = ['TODAS', ...categorias];
+  filterBar.innerHTML = opciones.map((cat) => {
+    const label = cat === 'TODAS' ? 'Todas' : cat.charAt(0) + cat.slice(1).toLowerCase();
+    const activeClass = cat === activeCategory ? 'is-active' : '';
+    return `<button type="button" class="filter-pill ${activeClass}" data-category="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+  }).join('');
+
+  filterBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-pill');
+    if (!btn) return;
+    activeCategory = btn.getAttribute('data-category');
+    filterBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    renderDonationCards();
+  });
+
+  container.parentNode.insertBefore(filterBar, container);
+}
+
 async function loadDonations() {
   const container = document.querySelector('#donations');
   try {
@@ -54,13 +181,9 @@ async function loadDonations() {
       return;
     }
 
-    const card = Handlebars.compile(donationCardTemplate);
-    container.innerHTML = data.map((donacion) => card({
-      category: donacion.categoria || 'Sin categoría',
-      description: descripcionDonacion(donacion),
-      entidadBeneficiaria: donacion.entidad || 'una entidad beneficiaria',
-      date: fechaCorta(donacion.fechaEntrega),
-    })).join('');
+    allDonations = data;
+    renderCategoryFilters();
+    renderDonationCards();
   } catch {
     container.setAttribute('aria-busy', 'false');
     container.innerHTML = '<p class="status-message" role="alert">No pudimos cargar las donaciones destacadas en este momento.</p>';
@@ -78,11 +201,59 @@ async function loadDeliveriesMap() {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
 
-    deliveries.forEach((donacion) => {
-      L.marker([donacion.latitud, donacion.longitud])
-        .addTo(map)
-        .bindPopup(`<strong>${escapeHtml(donacion.entidad || 'Entidad beneficiaria')}</strong><br>${escapeHtml(descripcionDonacion(donacion))}<br>Entregada el ${escapeHtml(fechaCorta(donacion.fechaEntrega))}`);
+    const grupos = new Map();
+    deliveries.forEach((d) => {
+      const key = `${d.latitud.toFixed(5)},${d.longitud.toFixed(5)}`;
+      if (!grupos.has(key)) grupos.set(key, []);
+      grupos.get(key).push(d);
     });
+
+    const bounds = [];
+    grupos.forEach((items) => {
+      const primero = items[0];
+      bounds.push([primero.latitud, primero.longitud]);
+
+      const conFoto = items.find((i) => primeraFotoUrl(i));
+      const urlFoto = conFoto ? primeraFotoUrl(conFoto) : null;
+      const fotoHtml = urlFoto
+        ? `<div class="map-popup-media"><img src="${escapeHtml(urlFoto)}" alt="Entrega" class="js-lightbox-trigger" data-photo-url="${escapeHtml(urlFoto)}" data-photo-caption="${escapeHtml(primero.entidad || 'Entidad beneficiaria')}" loading="lazy" /></div>`
+        : '';
+
+      const listaHtml = items.slice(0, 3).map((d) => `
+        <div class="map-popup-item">
+          <span class="map-popup-desc">${escapeHtml(descripcionDonacion(d))}</span>
+          <span class="map-popup-date">${escapeHtml(fechaCorta(d.fechaEntrega))}</span>
+        </div>
+      `).join('');
+
+      const extras = items.length > 3
+        ? `<span class="map-popup-more">+ ${items.length - 3} entregas más en este punto</span>`
+        : '';
+
+      const popupHtml = `
+        <div class="map-popup-card">
+          ${fotoHtml}
+          <div class="map-popup-body">
+            <strong class="map-popup-title">${escapeHtml(primero.entidad || 'Entidad beneficiaria')}</strong>
+            ${listaHtml}
+            ${extras}
+          </div>
+        </div>
+      `;
+
+      L.marker([primero.latitud, primero.longitud], { icon: customMarker })
+        .addTo(map)
+        .bindPopup(popupHtml, {
+          maxWidth: 230,
+          minWidth: 200,
+          className: 'donatrack-popup',
+        });
+    });
+
+    if (bounds.length > 1) {
+      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+    }
+
     caption.textContent = deliveries.length
       ? `${deliveries.length} ${deliveries.length === 1 ? 'entrega realizada' : 'entregas realizadas'}. Tocá un marcador para ver el detalle.`
       : 'Todavía no hay entregas con ubicación para mostrar.';
@@ -163,7 +334,9 @@ function startRankingAutoRefresh() {
 }
 
 renderPage();
+initLightbox();
 loadDonations();
 loadRankingMensualTop3();
 startRankingAutoRefresh();
+loadDeliveriesMap();
 loadDeliveriesMap();

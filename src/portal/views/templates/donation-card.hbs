@@ -1,6 +1,25 @@
 <article class="donation-card">
-  <p class="category-badge">{{category}}</p>
-  <h3>{{description}}</h3>
-  <p>Para {{entidadBeneficiaria}}</p>
-  <p class="donation-date">Entregada el {{date}}</p>
+  <div class="donation-card-media">
+    {{#if fotoUrl}}
+      <img
+        src="{{fotoUrl}}"
+        alt="Entrega de {{description}}"
+        loading="lazy"
+        class="js-lightbox-trigger"
+        data-photo-url="{{fotoUrl}}"
+        data-photo-caption="{{description}} — Para {{entidadBeneficiaria}}"
+      />
+    {{else}}
+      <div class="donation-card-placeholder" aria-hidden="true">
+        <span>{{placeholderIcon}}</span>
+      </div>
+    {{/if}}
+    <span class="donation-badge">{{category}}</span>
+  </div>
+
+  <div class="donation-card-body">
+    <h3 class="donation-card-title">{{description}}</h3>
+    <p class="donation-card-entity">Para <strong>{{entidadBeneficiaria}}</strong></p>
+    <p class="donation-card-date">Entregada el {{date}}</p>
+  </div>
 </article>

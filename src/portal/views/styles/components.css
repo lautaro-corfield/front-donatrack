@@ -470,6 +470,36 @@
   padding: 0.25rem 0.75rem;
 }
 
+.reception-form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.reception-photos-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.reception-photo-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 0.55rem;
+  border: 1px solid var(--color-border);
+  background: #f8fafc;
+}
+
+.reception-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .donation-add-btn {
   background: #fff;
 }

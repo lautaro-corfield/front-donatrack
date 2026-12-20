@@ -16,7 +16,25 @@
           {{#if state}}<div><dt>Estado</dt><dd>{{state}}</dd></div>{{/if}}
         </dl>
         {{#if canConfirm}}
-          <button class="button button-primary" type="button" data-confirm-reception data-donation-id="{{donationId}}" data-segment-id="{{segmentoId}}">Confirmar recepción</button>
+          <form class="reception-form" data-reception-form data-donation-id="{{donationId}}" data-segment-id="{{segmentoId}}">
+            <label class="field reception-photos-field">
+              <span>Fotos de recepción (opcional)</span>
+              <input
+                type="file"
+                name="fotos"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                data-reception-photos
+              />
+              <span class="field-subhint">Formatos permitidos: JPG, PNG o WEBP.</span>
+            </label>
+            <div class="reception-photos-preview" data-reception-preview hidden></div>
+            <p class="form-error" role="alert" data-reception-error hidden></p>
+            <div class="reception-actions">
+              <button class="button button-primary" type="submit" data-confirm-reception>Confirmar recepción</button>
+              <button class="button button-outline" type="button" data-reception-clear hidden>Quitar fotos</button>
+            </div>
+          </form>
         {{else}}{{#if confirmed}}
           <p class="delivery-confirmed" role="status">La recepción quedó registrada y el donante fue notificado.</p>
         {{/if}}{{/if}}

@@ -1,4 +1,4 @@
-<div class="donations-grid-row" role="row" data-donation-row="{{id}}">
+<div class="donations-grid-row" role="row" data-donation-row="{{id}}" data-can-edit-or-delete="{{canEditOrDelete}}">
   <div class="cell col-desc" role="cell">
     <a class="donation-desc-text donation-detail-link" href="/portal/admin-donacion-detalle.html?id={{id}}"
       title="Ver bienes y fotos de esta donación">{{descripcion}}</a>
@@ -35,6 +35,7 @@
           <circle cx="12" cy="12" r="3" />
         </svg>
       </a>
+      {{#if canEditOrDelete}}
       <a class="icon-circle-btn icon-circle-edit" href="/portal/admin-donacion-editar.html?id={{id}}"
         aria-label="Editar donación {{descripcion}}" title="Editar">
         <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -54,6 +55,7 @@
           <path d="M14 11v6" />
         </svg>
       </button>
+      {{/if}}
     </div>
   </div>
 </div>

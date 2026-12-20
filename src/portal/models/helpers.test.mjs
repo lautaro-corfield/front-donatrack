@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { validateImageFiles } from './cloudinary.js';
 import { cachedGet, clearCache } from './cache.js';
 import {
   errorMessage,
@@ -354,4 +355,17 @@ test('formatPhoneWithPrefix and stripPhonePrefix normalize 54911 prefix cleanly'
   assert.equal(stripPhonePrefix('5491155551234'), '55551234');
   assert.equal(stripPhonePrefix('+54 9 11 5555-1234'), '55551234');
   assert.equal(stripPhonePrefix(''), '');
+});
+
+test('validateImageFiles enforces allowed formats, non-empty size, and max photo count', () => {
+  assert.equal(validateImageFiles([]), '');
+  assert.equal(validateImageFiles([{ type: 'image/jpeg', size: 1024, name: 'a.jpg' }]), '');
+  assert.equal(validateImageFiles([{ type: 'image/png', size: 500, name: 'a.png' }]), '');
+  assert.equal(validateImageFiles([{ type: 'image/webp', size: 500, name: 'a.webp' }]), '');
+  assert.match(validateImageFiles([{ type: 'application/pdf', size: 500, name: 'doc.pdf' }]), /JPG, PNG o WEBP/);
+  assert.match(validateImageFiles([{ type: 'image/jpeg', size: 0, name: 'empty.jpg' }]), /vacío/);
+  assert.match(
+    validateImageFiles(new Array(6).fill({ type: 'image/jpeg', size: 100, name: 'x.jpg' })),
+    /máximo 5/,
+  );
 });

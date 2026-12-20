@@ -1,10 +1,11 @@
 import Handlebars from 'handlebars';
 import { api } from '../models/api.js';
+import { uploadImageToCloudinary, validateImageFiles } from '../models/cloudinary.js';
 import { readSession } from '../models/session.js';
 import { addSubcategoryToCache, prefetchSubcategories, seedSubcategories } from '../models/subcategorias.js';
 import { bindSteppers } from './stepper.js';
 import { bindSubcategoryAutocomplete } from './autocomplete.js';
-import { bindDashboardShell, bindOptionGroup, setButtonLoading } from './ui.js';
+import { bindDashboardShell, bindOptionGroup, errorMessage, setButtonLoading } from './ui.js';
 import shellSource from '../views/templates/entidad-beneficiaria-shell.hbs?raw';
 import needsSource from '../views/templates/entidad-beneficiaria-necesidades.hbs?raw';
 import needTypeFieldsSource from '../views/templates/entidad-beneficiaria-necesidad-campos.hbs?raw';
@@ -139,24 +140,133 @@ async function loadAlerts() {
       };
     });
     container.innerHTML = renderAlertItems({ alerts: items });
-    container.querySelectorAll('[data-confirm-reception]').forEach((button) => button.addEventListener('click', () => confirmReception(button)));
+    container.querySelectorAll('[data-reception-form]').forEach((form) => bindReceptionForm(form));
   } catch {
     container.innerHTML = '<p class="form-error" role="alert">No se pudieron cargar tus avisos. <button class="button button-quiet" data-retry>Reintentar</button></p>';
     container.querySelector('[data-retry]').addEventListener('click', loadAlerts);
   }
 }
 
-async function confirmReception(button) {
-  setButtonLoading(button, true, 'Confirmando…');
+function bindReceptionForm(form) {
+  const photoInput = form.querySelector('[data-reception-photos]');
+  const previewContainer = form.querySelector('[data-reception-preview]');
+  const clearButton = form.querySelector('[data-reception-clear]');
+  const errorBox = form.querySelector('[data-reception-error]');
+  let previewUrls = [];
+
+  const clearPreviews = () => {
+    previewUrls.forEach((url) => URL.revokeObjectURL(url));
+    previewUrls = [];
+    if (previewContainer) {
+      previewContainer.replaceChildren();
+      previewContainer.hidden = true;
+    }
+    if (clearButton) clearButton.hidden = true;
+  };
+
+  photoInput?.addEventListener('change', () => {
+    if (errorBox) errorBox.hidden = true;
+    clearPreviews();
+    const files = [...(photoInput.files || [])];
+    if (!files.length) return;
+
+    const validationError = validateImageFiles(files);
+    if (validationError) {
+      photoInput.value = '';
+      if (errorBox) {
+        errorBox.textContent = validationError;
+        errorBox.hidden = false;
+      }
+      return;
+    }
+
+    if (previewContainer) {
+      const thumbs = files.map((file) => {
+        const url = URL.createObjectURL(file);
+        previewUrls.push(url);
+        const img = document.createElement('img');
+        img.className = 'reception-photo-thumb';
+        img.src = url;
+        img.alt = file.name || 'Vista previa de foto de recepción';
+        return img;
+      });
+      previewContainer.replaceChildren(...thumbs);
+      previewContainer.hidden = false;
+    }
+    if (clearButton) clearButton.hidden = false;
+  });
+
+  clearButton?.addEventListener('click', () => {
+    if (photoInput) photoInput.value = '';
+    if (errorBox) errorBox.hidden = true;
+    clearPreviews();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    confirmReception(form, { photoInput, clearButton, errorBox, clearPreviews });
+  });
+}
+
+async function confirmReception(form, { photoInput, clearButton, errorBox, clearPreviews }) {
+  const submitButton = form.querySelector('[data-confirm-reception]');
+  const feedback = document.querySelector('#alerts-feedback');
+  const donationId = form.dataset.donationId;
+  const segmentId = form.dataset.segmentId;
+  const files = [...(photoInput?.files || [])];
+
+  if (errorBox) errorBox.hidden = true;
+  if (feedback) feedback.hidden = true;
+
+  const validationError = validateImageFiles(files);
+  if (validationError) {
+    if (errorBox) {
+      errorBox.textContent = validationError;
+      errorBox.hidden = false;
+    }
+    return;
+  }
+
+  if (photoInput) photoInput.disabled = true;
+  if (clearButton) clearButton.disabled = true;
+
+  let fotosUrls = [];
+  if (files.length > 0) {
+    setButtonLoading(submitButton, true, 'Subiendo fotos…');
+    try {
+      fotosUrls = await Promise.all(files.map((file) => uploadImageToCloudinary(file)));
+    } catch (error) {
+      setButtonLoading(submitButton, false);
+      if (photoInput) photoInput.disabled = false;
+      if (clearButton) clearButton.disabled = false;
+      if (errorBox) {
+        errorBox.textContent = errorMessage(error, 'No se pudieron subir las fotos a Cloudinary. No se confirmó la recepción.');
+        errorBox.hidden = false;
+      }
+      return;
+    }
+  }
+
+  setButtonLoading(submitButton, true, 'Confirmando recepción…');
   try {
-    await api.post(`/entidades/me/donaciones/${button.dataset.donationId}/segmentos/${button.dataset.segmentId}/recepcion`, new FormData(), { headers: { 'Content-Type': 'multipart/form-data' } });
+    await api.post(
+      `/entidades/me/donaciones/${encodeURIComponent(donationId)}/segmentos/${encodeURIComponent(segmentId)}/recepcion`,
+      { fotosUrls },
+    );
+    clearPreviews();
     await loadAlerts();
-    const feedback = document.querySelector('#alerts-feedback');
-    if (feedback) { feedback.textContent = 'Recepción confirmada. Se notificó al donante.'; feedback.hidden = false; }
-  } catch {
-    setButtonLoading(button, false);
-    const feedback = document.querySelector('#alerts-feedback');
-    if (feedback) { feedback.textContent = 'No se pudo confirmar la recepción. Actualizá e intentá de nuevo.'; feedback.hidden = false; }
+    if (feedback) {
+      feedback.textContent = 'Recepción confirmada. Se notificó al donante.';
+      feedback.hidden = false;
+    }
+  } catch (error) {
+    setButtonLoading(submitButton, false);
+    if (photoInput) photoInput.disabled = false;
+    if (clearButton) clearButton.disabled = false;
+    if (errorBox) {
+      errorBox.textContent = errorMessage(error, 'No se pudo confirmar la recepción. Actualizá e intentá de nuevo.');
+      errorBox.hidden = false;
+    }
   }
 }
 
