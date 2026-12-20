@@ -4,4 +4,4 @@
   <article class="metric-card"><span>Donaciones entregadas</span><strong>{{summary.metricas.totalDonacionesExitosas}}</strong></article>
   <article class="metric-card"><span>Entidades ayudadas</span><strong>{{summary.metricas.entidadesAyudadasCount}}</strong></article>
 </section>
-<section class="dashboard-panel" aria-labelledby="participacion-heading"><h2 id="participacion-heading">Tu participación</h2><p>Tu aporte ayuda a que los bienes lleguen a quienes los necesitan.</p><p class="ranking-value">Puesto {{summary.ranking}}</p><a class="button button-primary" href="/portal/donante-donaciones.html">Seguir mis donaciones</a></section>
+<section class="dashboard-panel" aria-labelledby="participacion-heading"><h2 id="participacion-heading">Tu participación</h2><p>Tu aporte ayuda a que los bienes lleguen a quienes los necesitan.</p><p class="ranking-value">{{#if summary.ranking}}Puesto {{summary.ranking}}{{else}}Sin puesto todavía{{/if}}</p><a class="button button-primary" href="/portal/donante-donaciones.html">Seguir mis donaciones</a></section>

@@ -15,6 +15,7 @@
   padding: 1.25rem;
   border-right: 1px solid var(--color-border);
   background: #fff;
+  overflow-y: auto; /* si la ventana es baja, el menú se desplaza en lugar de cortar los ítems */
 }
 
 .dashboard-brand {

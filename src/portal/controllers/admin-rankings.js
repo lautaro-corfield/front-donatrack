@@ -10,7 +10,7 @@ const renderShell = Handlebars.compile(shellSource);
 const renderRankingsContent = Handlebars.compile(rankingsSource);
 const ROW_TEMPLATE = Handlebars.compile(`
   <tr class="{{#if destacado}}is-highlighted{{/if}}">
-    <td>{{#if destacado}}🏆 {{/if}}#{{posicion}}</td>
+    <td><span class="rank-badge rank-badge--{{tier}}">{{posicion}}</span></td>
     <td>{{nombreDonante}}</td>
     <td>{{misionesCompletadas}}</td>
   </tr>
@@ -64,6 +64,7 @@ async function init() {
       email: session.user.email,
       role: session.user.role,
     },
+    isAdmin: true, // la guarda de arriba ya exige ADMIN; sin esto el menú oculta Supervisores, Logística y Rankings
     active: { rankings: true },
     content: renderRankingsContent({}),
   });
@@ -140,7 +141,7 @@ async function refrescar(silencioso) {
       posicion: item.posicion,
       nombreDonante: item.nombreDonante || 'Donante Anónimo',
       misionesCompletadas: item.misionesCompletadas ?? 0,
-      destacado: Boolean(item.destacado || item.posicion <= 3),
+      tier: item.posicion <= 3 ? item.posicion : 'resto',
     })).join('');
     statusEl.hidden = true;
     wrapper.hidden = false;

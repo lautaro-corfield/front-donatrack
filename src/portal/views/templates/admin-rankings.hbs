@@ -1,22 +1,23 @@
-<header class="page-header">
+<header class="page-heading">
   <div>
     <h1>Historial de Rankings</h1>
     <p>Ranking mensual de misiones completadas: mes en curso (provisional) y meses consolidados.</p>
   </div>
-  <div class="page-actions">
-    <label for="ranking-periodo-select">Período:</label>
-    <select id="ranking-periodo-select" class="input" disabled>
+  <label class="select-control">
+    <span>Período</span>
+    <select id="ranking-periodo-select" disabled>
       <option value="">Cargando períodos…</option>
     </select>
-  </div>
+  </label>
 </header>
 
-<section class="card">
+<section class="dashboard-panel" aria-labelledby="rankings-titulo">
+  <h2 id="rankings-titulo" class="sr-only">Ranking mensual</h2>
   <div id="rankings-status" class="status-message" aria-live="polite">Cargando ranking…</div>
   <div id="rankings-table-wrapper" hidden>
     <p id="rankings-periodo-label" class="muted"></p>
     <p id="rankings-actualizacion" class="muted" aria-live="polite"></p>
-    <div class="table-responsive">
+    <div class="table-wrap">
       <table class="data-table">
         <thead>
           <tr>
